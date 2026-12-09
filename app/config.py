@@ -10,6 +10,11 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     LOG_LEVEL: str = "INFO"
 
+    DATABASE_URL: str = (
+        "postgresql+asyncpg://expense_tracker_user:expense_tracker_password"
+        "@localhost:5432/expense_tracker"
+    )
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

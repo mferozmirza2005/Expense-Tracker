@@ -17,8 +17,10 @@ class ValidationDetail(TypedDict):
 
 async def app_exception_handler(
     request: Request,
-    exc: AppException,
+    exc: Exception,
 ) -> JSONResponse:
+    assert isinstance(exc, AppException)
+
     return JSONResponse(
         status_code=exc.status_code,
         content={
@@ -33,14 +35,18 @@ async def app_exception_handler(
 
 async def http_exception_handler(
     request: Request,
-    exc: StarletteHTTPException,
+    exc: Exception,
 ) -> JSONResponse:
+    assert isinstance(exc, StarletteHTTPException)
+
+    message = exc.detail
+
     return JSONResponse(
         status_code=exc.status_code,
         content={
             "error": {
                 "code": "HTTP_ERROR",
-                "message": exc.detail,
+                "message": message,
                 "details": [],
             }
         },
@@ -50,8 +56,10 @@ async def http_exception_handler(
 
 async def validation_exception_handler(
     request: Request,
-    exc: RequestValidationError,
+    exc: Exception,
 ) -> JSONResponse:
+    assert isinstance(exc, RequestValidationError)
+
     details: list[ValidationDetail] = [
         {
             "field": ".".join(str(part) for part in error["loc"]),
