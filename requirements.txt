@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+asyncpg
+alembic
+pydantic
+pydantic-settings
+argon2-cffi
+PyJWT
+redis
+httpx
+python-multipart
+aioboto3
+pytest
+pytest-asyncio
+pytest-cov
+moto
