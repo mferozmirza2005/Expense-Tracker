@@ -1,3 +1,4 @@
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -9,6 +10,8 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.db.session import engine
+
+from redis.asyncio import Redis
 
 from app.api.router import api_router
 from app.config import get_settings
@@ -26,10 +29,21 @@ setup_logging(settings.LOG_LEVEL)
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+    redis_client = Redis.from_url( # pyright: ignore[reportUnknownMemberType]
+        settings.REDIS_URL,
+        encoding="utf-8",
+        decode_responses=True,
+    )
+
+    app.state.redis = redis_client
+
     try:
+        await redis_client.ping() # pyright: ignore[reportUnknownMemberType]
         yield
+
     finally:
+        await redis_client.aclose()
         await engine.dispose()
 
 

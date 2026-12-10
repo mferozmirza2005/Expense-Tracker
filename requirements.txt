@@ -5,6 +5,7 @@ asyncpg
 alembic
 pydantic
 pydantic-settings
+pwdlib[argon2]
 argon2-cffi
 PyJWT
 redis
@@ -15,3 +16,4 @@ pytest
 pytest-asyncio
 pytest-cov
 moto
+email-validator

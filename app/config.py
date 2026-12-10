@@ -10,6 +10,17 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     LOG_LEVEL: str = "INFO"
 
+    JWT_SECRET_KEY: str = "your_secret_key_here"
+    JWT_ALGORITHM: str = "HS256"
+
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 7
+
+    REDIS_URL: str = "redis://localhost:6379/0"
+
+    LOGIN_RATE_LIMIT: int = 5
+    LOGIN_RATE_WINDOW_SECONDS: int = 900
+
     DATABASE_URL: str = (
         "postgresql+asyncpg://expense_tracker_user:expense_tracker_password"
         "@localhost:5432/expense_tracker"
