@@ -25,6 +25,19 @@ class Settings(BaseSettings):
         "postgresql+asyncpg://expense_tracker_user:expense_tracker_password"
         "@localhost:5432/expense_tracker"
     )
+    TEST_DATABASE_URL: str = (
+        "postgresql+asyncpg://expense_tracker_user:expense_tracker_password"
+        "@localhost:5432/expense_tracker_test"
+    )
+    TEST_REDIS_URL: str = "redis://localhost:6379/15"
+
+    S3_ENDPOINT_URL: str = "http://localhost:9000"
+    S3_ACCESS_KEY_ID: str = "minioadmin"
+    S3_SECRET_ACCESS_KEY: str = "minioadmin"
+    S3_BUCKET_NAME: str = "expense-tracker"
+    S3_REGION: str = "us-east-1"
+
+    IMPORT_MAX_FILE_SIZE_BYTES: int = 25 * 1024 * 1024
 
     model_config = SettingsConfigDict(
         env_file=".env",

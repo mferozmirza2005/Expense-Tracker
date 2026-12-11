@@ -49,6 +49,7 @@ async def register_user(
         email=email,
         full_name=data.full_name.strip(),
         password_hash=hash_password(data.password),
+        base_currency=data.base_currency,
     )
 
     db.add(user)

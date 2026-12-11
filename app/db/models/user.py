@@ -33,6 +33,13 @@ class User(Base):
         nullable=False,
     )
 
+    base_currency: Mapped[str] = mapped_column(
+        String(3),
+        default="PKR",
+        server_default="PKR",
+        nullable=False,
+    )
+
     is_active: Mapped[bool] = mapped_column(
         Boolean,
         default=True,

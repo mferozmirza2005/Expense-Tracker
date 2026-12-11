@@ -23,7 +23,7 @@ class Category(Base):
     __table_args__ = (
         UniqueConstraint("user_id", "name"),
         CheckConstraint(
-            "monthly_budget >= 0",
+            "monthly_budget IS NULL OR monthly_budget >= 0",
             name="monthly_budget_nonnegative",
         ),
     )
@@ -46,10 +46,10 @@ class Category(Base):
         nullable=False,
     )
 
-    monthly_budget: Mapped[Decimal] = mapped_column(
+    monthly_budget: Mapped[Decimal | None] = mapped_column(
         Numeric(12, 2),
-        default=Decimal("0.00"),
-        nullable=False,
+        default=None,
+        nullable=True,
     )
 
     created_at: Mapped[datetime] = mapped_column(

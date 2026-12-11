@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from redis.asyncio import Redis
 
@@ -10,7 +10,6 @@ from app.schemas.auth import (
     TokenResponse,
     UserResponse,
     RefreshRequest,
-    MessageResponse
 )
 from app.services.auth_service import (
     authenticate_user,
@@ -70,7 +69,7 @@ async def refresh(
 
 @router.post(
     "/logout",
-    response_model=MessageResponse,
+    status_code=status.HTTP_204_NO_CONTENT,
 )
 async def logout(
     data: RefreshRequest,
@@ -81,6 +80,4 @@ async def logout(
         data.refresh_token,
     )
 
-    return {
-        "message": "Successfully logged out."
-    }
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

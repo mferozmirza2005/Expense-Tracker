@@ -8,6 +8,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Index,
+    Integer,
     Numeric,
     String,
     Text,
@@ -70,6 +71,18 @@ class Expense(Base):
         nullable=True,
     )
 
+    receipt_key: Mapped[str | None] = mapped_column(
+        String(512),
+        nullable=True,
+    )
+
+    version: Mapped[int] = mapped_column(
+        Integer,
+        default=1,
+        server_default="1",
+        nullable=False,
+    )
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
@@ -88,3 +101,7 @@ class Expense(Base):
     category: Mapped["Category"] = relationship(
         back_populates="expenses",
     )
+
+    __mapper_args__ = {
+        "version_id_col": version,
+    }

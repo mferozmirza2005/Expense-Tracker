@@ -21,7 +21,7 @@ class ExchangeRate(Base):
     __table_args__ = (
         UniqueConstraint(
             "currency",
-            "effective_date",
+            "valid_on",
         ),
         CheckConstraint(
             "rate_to_usd > 0",
@@ -45,7 +45,7 @@ class ExchangeRate(Base):
         nullable=False,
     )
 
-    effective_date: Mapped[date] = mapped_column(
+    valid_on: Mapped[date] = mapped_column(
         Date,
         nullable=False,
     )
