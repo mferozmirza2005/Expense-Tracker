@@ -18,6 +18,21 @@ services:
       timeout: 5s
       retries: 5
 
+  redis:
+    image: redis:7-alpine
+    container_name: expense_tracker_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
   minio:
     image: docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z
     container_name: expense_tracker_silo
@@ -35,3 +50,4 @@ services:
 volumes:
   postgres_data:
   minio_data:
+  redis_data:
